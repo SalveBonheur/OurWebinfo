@@ -1,0 +1,33 @@
+{
+  "name": "ourwebinfo",
+  "version": "1.0.0",
+  "description": "OurWebinfo backend and deployment project for lost and found reporting",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "backend": "nodemon backend/server.js",
+    "frontend": "npx http-server frontend -p 8000"
+  },
+  "keywords": [
+    "lost",
+    "found",
+    "platform",
+    "real-time"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.22.3",
+    "nodemailer": "^8.0.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
