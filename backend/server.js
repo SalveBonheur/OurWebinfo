@@ -72,10 +72,19 @@ const server = app.listen(PORT, () => {
 
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {
-    console.error(`✗ Port ${PORT} is already in use. Stop the existing server or set SERVER_PORT to a free port in .env.`);
-    process.exit(1);
+    process.exit(0);
   }
   console.error('Server error:', error);
+  process.exit(1);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error?.message || error);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason);
   process.exit(1);
 });
 
